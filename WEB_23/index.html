@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyShare - Digital Knowledge Hub</title>
+    <!-- Fonts and Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables & Reset */
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #8b5cf6;
+            --dark: #0f172a;
+            --dark-soft: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --nav-bg: rgba(15, 23, 42, 0.8);
+        }
+        [data-theme="light"] {
+            --dark: #f1f5f9;
+            --dark-soft: #ffffff;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --glass: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --nav-bg: rgba(255, 255, 255, 0.8);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-shapes {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+        }
+        .shape-1 { width: 600px; height: 600px; background: var(--primary); top: -10%; right: -10%; }
+        .shape-2 { width: 500px; height: 500px; background: var(--secondary); bottom: -10%; left: -10%; animation-delay: -5s; }
+        .shape-3 { width: 300px; height: 300px; background: var(--accent); top: 40%; left: 40%; animation-delay: -10s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(50px, 50px); }
+            50% { transform: translate(-30px, 20px); }
+            75% { transform: translate(20px, -50px); }
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 6%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+            transition: background-color 0.4s ease, border-color 0.4s ease;
+        }
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+        .nav-links a { color: var(--text); text-decoration: none; font-weight: 500; transition: 0.3s; font-size: 1rem; }
+        .nav-links a:hover { color: var(--primary); }
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6); }
+        .btn-outline {
+            border: 2px solid var(--glass-border);
+            background: rgba(255,255,255,0.05);
+            color: var(--text);
+        }
+        .btn-outline:hover { border-color: var(--primary); background: rgba(99, 102, 241, 0.1); }
+        .theme-btn {
+            font-size: 1.2rem; padding: 0.5rem; width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center; border-radius: 50%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+        }
+        .hero-content { max-width: 800px; z-index: 1; animation: fadeInUp 1s ease-out; }
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+        .hero h1 span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+        .hero-btns { display: flex; gap: 1rem; justify-content: center; }
+        .hero-btns .btn { padding: 1rem 2.5rem; font-size: 1.1rem; }
+
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 4rem 0;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            min-width: 200px;
+            transition: 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .stat-number { font-size: 2.5rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+        .stat-label { color: var(--text-muted); }
+
+        /* Features Section */
+        .features { padding: 5rem 10%; }
+        .section-title { text-align: center; margin-bottom: 4rem; }
+        .section-title h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .section-title p { color: var(--text-muted); }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            background: var(--dark-soft);
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-5px); }
+        .feature-card:hover::before { transform: scaleX(1); }
+        .feature-icon {
+            width: 60px; height: 60px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        .feature-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .feature-card p { color: var(--text-muted); line-height: 1.6; }
+
+        /* How it Works (Cards from aa.html) */
+        .hiw-section { padding: 5rem 10%; }
+        .hiw-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 3rem;
+        }
+        .hiw-card {
+            background: var(--dark-soft);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid var(--glass-border);
+            transition: 0.3s;
+            text-align: left;
+        }
+        .hiw-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+        .hiw-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        /* Icon Colors */
+        .icon-purple { background: rgba(123, 75, 255, 0.15); color: #a78bfa; }
+        .icon-blue { background: rgba(43, 140, 255, 0.15); color: #60a5fa; }
+        .icon-yellow { background: rgba(242, 180, 0, 0.15); color: #facc15; }
+        .icon-green { background: rgba(40, 167, 69, 0.15); color: #4ade80; }
+        .icon-red { background: rgba(255, 77, 77, 0.15); color: #f87171; }
+        
+        .hiw-card h3 { margin-bottom: 8px; font-size: 1.2rem; color: var(--text); }
+        .hiw-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* FAQ Section */
+        .faq { padding: 5rem 10%; }
+        .accordion { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+        .accordion-item {
+            background: var(--dark-soft);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        .accordion-item:hover { border-color: var(--primary); }
+        .accordion-header {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text);
+            transition: 0.3s;
+        }
+        .accordion-header:hover { background: rgba(255,255,255,0.02); }
+        .accordion-icon { transition: 0.3s; font-size: 0.9rem; color: var(--primary); }
+        .accordion-item.active .accordion-icon { transform: rotate(180deg); }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: rgba(0,0,0,0.1);
+        }
+        .accordion-content p {
+            padding: 1.5rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* Contact Section */
+        .contact { padding: 5rem 10%; }
+        .contact-container { max-width: 600px; margin: 0 auto; }
+        .contact-form {
+            background: var(--dark-soft);
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            transition: background-color 0.4s ease, border-color 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .contact-form .form-group { margin-bottom: 1.5rem; }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: inherit;
+            transition: 0.3s;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(15, 23, 42, 0.8);
+        }
+        .alert {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        .alert.success { background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .alert.error { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+        /* Footer */
+        footer {
+            background: var(--dark-soft);
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 5rem;
+            transition: background-color 0.4s ease, border-top-color 0.4s ease;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-col h4 { font-size: 1.2rem; margin-bottom: 1.5rem; color: var(--text); }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.8rem; }
+        .footer-col ul li a { color: var(--text-muted); text-decoration: none; transition: 0.3s; }
+        .footer-col ul li a:hover { color: var(--primary); }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Mobile menu simplified for this demo */
+            .hero-btns { flex-direction: column; }
+            .steps-container::before {
+                display: none; /* Hide connecting line on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Shapes -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-book-reader"></i> StudyShare
+        </div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it Works</a>
+            <!-- <a href="#contact">Contact</a> -->
+            <button id="theme-toggle" class="btn btn-outline theme-btn" aria-label="Toggle Theme">
+                <i class="fas fa-sun"></i>
+            </button>
+            <a href="login.php" class="btn btn-outline">Login</a>
+            <a href="register.php" class="btn btn-primary" method="POST">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="head" >
+        <div class="hero-content">
+            <h1>Unlock the Power of <br><span>Shared Knowledge</span></h1>
+            <p>Join the ultimate student community. Upload your study materials to earn credits, and download what you need to ace your exams. A collaborative platform for academic success.</p>
+            
+            <div class="hero-btns">
+                <a href="register.php" class="btn btn-primary"><i class="fas fa-rocket"></i> Join Now</a>
+                <a href="login.php" class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Login</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="section-title">
+            <h2>Why Choose StudyShare?</h2>
+            <p>Everything you need to excel in your studies, all in one place.</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-coins"></i></div>
+                <h3>Credit System</h3>
+                <p>Earn 5 credits for every approved upload. Use credits to download high-quality materials from peers. A fair exchange economy.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Quality Assured</h3>
+                <p>All uploads are reviewed by admins before going live. We ensure only relevant and high-quality content reaches you.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-laptop-code"></i></div>
+                <h3>Course Specific</h3>
+                <p>Tailored for BCA, BBA, and IMCA students. Find materials organized by semester and subject for easy access.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-star"></i></div>
+                <h3>Feedback & Rewards</h3>
+                <p>Rate materials and provide feedback. Top contributors get recognized and rewarded with extra credits.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-users"></i></div>
+                <h3>Chat with INFOMATE</h3>
+                <p>improve user experience by providing quick and automated responses.</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="hiw-section">
+        <div class="section-title">
+            <h2>How It Works</h2>
+            <p>Simple steps to start sharing and learning.</p>
+        </div>
+
+        <div class="hiw-grid">
+            <div class="hiw-card">
+                <div class="hiw-icon icon-purple"><i class="fas fa-cloud-upload-alt"></i></div>
+                <h3>Upload Materials</h3>
+                <p>Share your notes, assignments, and study materials with the community</p>
+            </div>
+            <div class="hiw-card">
+                <div class="hiw-icon icon-blue"><i class="fas fa-cloud-download-alt"></i></div>
+                <h3>Download Resources</h3>
+                <p>Access thousands of PDFs, PPTs, and documents for your courses</p>
+            </div>
+            <div class="hiw-card">
+                <div class="hiw-icon icon-yellow">🪙</div>
+                <h3>Earn Coins</h3>
+                <p>Get rewarded for every approved upload and daily login</p>
+            </div>
+            <div class="hiw-card">
+                <div class="hiw-icon icon-purple">🏆</div>
+                <h3>Leaderboard</h3>
+                <p>Compete with peers and earn Bronze, Silver, or Gold badges</p>
+            </div>
+            <div class="hiw-card">
+                <div class="hiw-icon icon-green">🎓</div>
+                <h3>Organized Content</h3>
+                <p>Find materials easily by subject, semester, or file type</p>
+            </div>
+            <div class="hiw-card">
+                <div class="hiw-icon icon-red">📄</div>
+                <h3>Quality Assured</h3>
+                <p>All uploads are reviewed by admins before going live</p>
+            </div>
+            <div class="hiw-card">
+                <div class="hiw-icon icon-blue"><i class="fas fa-users"></i></div>
+                <h3>Admin support</h3>
+                <p>Get help from our admin team whenever you need it.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="section-title">
+            <h2>Frequently Asked Questions</h2>
+            <p>Got questions? We've got answers.</p>
+        </div>
+        
+        <div class="accordion">
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span>How do I earn credits?</span>
+                    <i class="fas fa-chevron-down accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <p>You earn 5 credits for every study material you upload that gets approved by our admins. You can also earn credits through daily logins and contributing helpful feedback.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span>Is StudyShare free to use?</span>
+                    <i class="fas fa-chevron-down accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <p>Yes! StudyShare is a community-driven platform. You "pay" with credits earned by sharing knowledge, keeping the ecosystem fair and free for everyone.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span>What file formats are supported?</span>
+                    <i class="fas fa-chevron-down accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <p>We currently support PDF, PPT/PPTX, DOC/DOCX, and TXT files. Please ensure your files are clear and legible before uploading.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span>How long does approval take?</span>
+                    <i class="fas fa-chevron-down accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <p>Our admins typically review uploads within 24-48 hours. You will receive a notification once your material is approved or rejected.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1rem;">
+                    <i class="fas fa-book-reader"></i> StudyShare
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    Empowering students through knowledge sharing. Join our community today.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#head">Home</a></li>
+                    <li><a href="login.php">Login</a></li>
+                    <li><a href="register.php">Register</a></li>
+                    <li><a href="#features">Features</a></li>
+                </ul>
+            </div>
+            <!-- <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:support@studyshare.com">support@studyshare.com</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div> -->
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 StudyShare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        const icon = toggleBtn.querySelector('i');
+        const html = document.documentElement;
+
+        // Check local storage
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            html.setAttribute('data-theme', savedTheme);
+            icon.className = savedTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            icon.className = newTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+        });
+
+        // FAQ Accordion
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            header.addEventListener('click', () => {
+                // Close other open items
+                accordionItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.accordion-content').style.maxHeight = null;
+                    }
+                });
+
+                // Toggle current
+                item.classList.toggle('active');
+                const content = item.querySelector('.accordion-content');
+                if (item.classList.contains('active')) {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                } else {
+                    content.style.maxHeight = null;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
